@@ -5,4 +5,5 @@
 
 [node name="Boot" type="Node" unique_id=1977465160]
 script = ExtResource("1")
+MainMenuScene = "uid://2lbnd7vuhrjq"
 Config = ExtResource("2")
