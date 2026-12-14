@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Studio.Game.Core;
+namespace SanjeetBalamurugan.OrbitRevolution.Core;
 
 /// <summary>Autoload. Runtime build info.</summary>
 public partial class BuildInfo : Node

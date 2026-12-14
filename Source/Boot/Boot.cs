@@ -1,7 +1,7 @@
 using Godot;
-using Studio.Game.Core;
+using SanjeetBalamurugan.OrbitRevolution.Core;
 
-namespace Studio.Game.Boot;
+namespace SanjeetBalamurugan.OrbitRevolution.Boot;
 
 public partial class Boot : Node
 {

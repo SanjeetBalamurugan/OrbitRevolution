@@ -1,4 +1,4 @@
-# Studio Game
+# OrbitRevolution
 
 Godot **4.7.2 stable .NET (mono)**. C# for all systems, GDScript for constants only.
 Install: Godot 4.7.2 .NET, .NET SDK 8, Git + Git LFS, PowerShell 7.

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-GameTitle = "Studio Game"
+GameTitle = "OrbitRevolution"
 Version = "0.1.0"
 SteamAppId = 0
 TargetFps = 60

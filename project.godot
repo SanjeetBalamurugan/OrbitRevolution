@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Studio Game"
+config/name="OrbitRevolution"
 run/main_scene="res://Source/Boot/boot.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://Assets/UI/icon.svg"
@@ -28,7 +28,7 @@ window/stretch/aspect="expand"
 
 [dotnet]
 
-project/assembly_name="StudioGame"
+project/assembly_name="OrbitRevolution"
 
 [editor]
 
