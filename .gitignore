@@ -9,3 +9,10 @@ obj/
 *.csproj.user
 builds/
 /android/
+
+# Blender
+*.blend[0-9]
+
+# FLStudio
+Backup/
+FLExports/

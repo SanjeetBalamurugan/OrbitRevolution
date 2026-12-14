@@ -1,10 +1,7 @@
-[gd_resource type="Resource" script_class="GameConfig" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="GameConfig" format=3 uid="uid://bci1jdh4de0tg"]
 
-[ext_resource type="Script" path="res://Source/Core/GameConfig.cs" id="1"]
+[ext_resource type="Script" uid="uid://dhp75op1oxtcq" path="res://Source/Core/GameConfig.cs" id="1"]
 
 [resource]
 script = ExtResource("1")
-GameTitle = "OrbitRevolution"
-Version = "0.1.0"
-SteamAppId = 0
-TargetFps = 60
+Version = "0.1.0.0"
