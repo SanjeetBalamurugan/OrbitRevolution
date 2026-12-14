@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cmdwb24sf84jr"]
+
+[ext_resource type="Script" uid="uid://chp4cu8833dqi" path="res://Source/Boot/Boot.cs" id="1"]
+[ext_resource type="Resource" path="res://Resources/Config/game_config.tres" id="2"]
+
+[node name="Boot" type="Node" unique_id=1977465160]
+script = ExtResource("1")
+Config = ExtResource("2")

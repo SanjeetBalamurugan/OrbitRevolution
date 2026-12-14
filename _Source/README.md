@@ -1,0 +1,1 @@
+This Folder is where we would put our raw/source art files as godot is bit shit on loading big blender file

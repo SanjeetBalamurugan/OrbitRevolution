@@ -1,0 +1,69 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Studio Game"
+run/main_scene="res://Source/Boot/boot.tscn"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/icon="res://Assets/UI/icon.svg"
+
+[autoload]
+
+BuildInfo="*res://Source/Core/BuildInfo.cs"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="StudioGame"
+
+[editor]
+
+import/use_multiple_threads=false
+
+[filesystem]
+
+import/blender/enabled=false
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://Localisation/ui.en.translation")
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="enemy"
+3d_physics/layer_4="interactable"
+3d_physics/layer_5="projectile"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_s3tc_bptc=true
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+textures/default_filters/anisotropic_filtering_level=4
+environment/ssao/quality=3
+environment/ssao/half_size=false
+environment/ssil/quality=0
+anti_aliasing/quality/use_debanding=true
+anti_aliasing/quality/use_taa=true
+occlusion_culling/use_occlusion_culling=true

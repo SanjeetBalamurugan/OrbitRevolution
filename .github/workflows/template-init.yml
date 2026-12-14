@@ -1,0 +1,114 @@
+name: template-init
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: template-init-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  init:
+    if: github.repository != 'Studio-NYKOS/StudioGame' && github.event.repository.is_template != true
+
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          submodules: false
+
+      - name: Check initialization
+        id: check
+        shell: bash
+        run: |
+          if [[ -f StudioGame.csproj && -f Tools/init_project.ps1 ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Derive project identity
+        if: steps.check.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          REPO="${GITHUB_REPOSITORY#*/}"
+
+          TITLE=$(printf '%s' "$REPO" |
+            sed -E 's/[^A-Za-z0-9]+/ /g' |
+            awk '{
+              for(i=1;i<=NF;i++){
+                $i=toupper(substr($i,1,1)) substr($i,2)
+              }
+              print
+            }')
+
+          NAME=$(printf '%s' "$TITLE" | tr -d ' ')
+
+          if [[ -z "$NAME" ]]; then
+            echo "::error::Invalid repository name"
+            exit 1
+          fi
+
+          case "$NAME" in
+            [0-9]*)
+              NAME="Game$NAME"
+              TITLE="Game $TITLE"
+              ;;
+          esac
+
+          OWNER=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" |
+            tr -cd 'A-Za-z0-9')
+
+          case "$OWNER" in
+            [0-9]*|"")
+              OWNER="Studio"
+              ;;
+          esac
+
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          echo "TITLE=$TITLE" >> "$GITHUB_ENV"
+          echo "NS=${OWNER^}.$NAME" >> "$GITHUB_ENV"
+
+      - name: Initialize project
+        if: steps.check.outputs.run == 'true'
+        shell: pwsh
+        run: |
+          ./Tools/init_project.ps1 `
+            -Name "$env:NAME" `
+            -Namespace "$env:NS" `
+            -Title "$env:TITLE"
+
+      - name: Validate initialization
+        if: steps.check.outputs.run == 'true'
+        shell: bash
+        run: |
+          test -f "$NAME.csproj"
+          test -f project.godot
+
+      - name: Commit initialization
+        if: steps.check.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes required."
+            exit 0
+          fi
+
+          git commit -m "Initialize project from template"
+          git push

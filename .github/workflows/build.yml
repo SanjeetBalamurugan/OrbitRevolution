@@ -1,0 +1,169 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+  DOTNET_VERSION: "8.0.x"
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: Windows
+            dir: windows
+            ext: exe
+          - preset: Linux
+            dir: linux
+            ext: x86_64
+          - preset: macOS
+            dir: macos
+            ext: zip
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Read project name
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          NAME=$(sed -n 's/^project\/assembly_name="\([^"]*\)".*/\1/p' project.godot)
+
+          if [[ -z "$NAME" ]]; then
+            echo "::error::Missing assembly name in project.godot"
+            exit 1
+          fi
+
+          echo "EXE_NAME=$NAME" >> "$GITHUB_ENV"
+
+      - uses: actions/cache@v4
+        id: godot-cache
+        with:
+          path: |
+            ~/.cache/studio-godot
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable.mono
+          key: godot-mono-${{ runner.os }}-${{ runner.arch }}-${{ env.GODOT_VERSION }}-v1
+
+      - name: Install Godot .NET
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          V="$GODOT_VERSION"
+          BASE="https://github.com/godotengine/godot/releases/download/${V}-stable"
+          INSTALL="$HOME/.cache/studio-godot"
+          TEMPLATES="$HOME/.local/share/godot/export_templates/${V}.stable.mono"
+
+          mkdir -p "$INSTALL" "$TEMPLATES"
+
+          cd "$RUNNER_TEMP"
+
+          curl --retry 3 -fsSL \
+            -o godot.zip \
+            "$BASE/Godot_v${V}-stable_mono_linux_x86_64.zip"
+
+          curl --retry 3 -fsSL \
+            -o templates.tpz \
+            "$BASE/Godot_v${V}-stable_mono_export_templates.tpz"
+
+          unzip -oq godot.zip -d "$INSTALL"
+          unzip -oq templates.tpz -d godot_templates
+
+          cp -a godot_templates/templates/. "$TEMPLATES/"
+
+      - name: Configure Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          GODOT=$(find "$HOME/.cache/studio-godot" \
+            -type f \
+            -name 'Godot_v*-stable_mono_linux.x86_64' \
+            -print -quit)
+
+          test -n "$GODOT"
+          chmod +x "$GODOT"
+
+          echo "GODOT=$GODOT" >> "$GITHUB_ENV"
+
+          "$GODOT" --version
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/packages.lock.json', '**/*.props') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Validate project
+        run: |
+          test -f project.godot
+          test -f export_presets.cfg
+          test -f "$EXE_NAME.csproj"
+
+      - name: Build C#
+        run: dotnet build "$EXE_NAME.csproj" --configuration Release
+
+      - name: Import assets
+        run: |
+          "$GODOT" --headless \
+            --path "$GITHUB_WORKSPACE" \
+            --import
+
+      - name: Export
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          OUTPUT="$RUNNER_TEMP/build/${{ matrix.dir }}"
+          mkdir -p "$OUTPUT"
+
+          "$GODOT" --headless \
+            --path "$GITHUB_WORKSPACE" \
+            --export-release "${{ matrix.preset }}" \
+            "$OUTPUT/${EXE_NAME}.${{ matrix.ext }}"
+
+          test -s "$OUTPUT/${EXE_NAME}.${{ matrix.ext }}"
+
+      - name: Package Linux build
+        if: matrix.dir == 'linux'
+        run: |
+          mkdir -p "$RUNNER_TEMP/artifacts"
+
+          tar -czf "$RUNNER_TEMP/artifacts/${EXE_NAME}-linux.tar.gz" \
+            -C "$RUNNER_TEMP/build/linux" .
+
+      - name: Package other builds
+        if: matrix.dir != 'linux'
+        run: |
+          mkdir -p "$RUNNER_TEMP/artifacts"
+
+          cp -a "$RUNNER_TEMP/build/${{ matrix.dir }}/." \
+            "$RUNNER_TEMP/artifacts/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.EXE_NAME }}-${{ matrix.dir }}
+          path: ${{ runner.temp }}/artifacts/
+          if-no-files-found: error

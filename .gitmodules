@@ -1,0 +1,3 @@
+[submodule "GDCommon"]
+	path = GDCommon
+	url = https://github.com/Studio-NYKOS/GDCommon
