@@ -12,6 +12,9 @@ public partial class Boot : Node
 	{
 		GD.Print($"[Boot] {Config.GameTitle} v{Config.Version}");
 		if (!string.IsNullOrEmpty(MainMenuScene))
-			GetTree().ChangeSceneToFile(MainMenuScene);
+		{
+			GD.Print($"[Boot] Loading Main Menu Scene: {MainMenuScene}");
+			GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, MainMenuScene);
+		}
 	}
 }
