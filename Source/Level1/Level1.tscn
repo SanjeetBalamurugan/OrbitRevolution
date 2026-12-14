@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://2lbnd7vuhrjq"]
 
+[ext_resource type="Script" uid="uid://c7st2qy82u0um" path="res://Source/Planets/LevelPlanetaryWeapon.cs" id="1_7575j"]
 [ext_resource type="Script" uid="uid://2wf3eu7hv0k2" path="res://Source/Planets/PlanetManager.cs" id="1_svwbe"]
+[ext_resource type="Resource" uid="uid://d3hgeoliy5862" path="res://Resources/WeaponData/LaserBullet.tres" id="2_7575j"]
 [ext_resource type="Script" uid="uid://dy1hgs5clktns" path="res://Source/Planets/Planet.cs" id="2_gopti"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yu52s"]
-bg_color = Color(0.4929704, 0.6571202, 0.319295, 1)
-corner_radius_top_left = 999
-corner_radius_top_right = 999
-corner_radius_bottom_right = 999
-corner_radius_bottom_left = 999
-corner_detail = 20
+[ext_resource type="Script" uid="uid://cw8eitujs0adu" path="res://Source/Astroids/AstroidSpawner.cs" id="5_7bkxp"]
+[ext_resource type="Resource" uid="uid://5m5824aejwth" path="res://Resources/AstroidData/astroid.tres" id="6_etcb2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svwbe"]
 bg_color = Color(0.84154785, 0.50792474, 0.10112951, 1)
@@ -19,7 +15,19 @@ corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
 corner_detail = 20
 
-[node name="Level1" type="Node2D" unique_id=470927250]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yu52s"]
+bg_color = Color(0.4929704, 0.6571202, 0.319295, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+corner_detail = 20
+
+[node name="Level1" type="Node2D" unique_id=470927250 node_paths=PackedStringArray("Planets", "Sun")]
+script = ExtResource("1_7575j")
+Planets = [NodePath("Planets/Earth"), null]
+Sun = NodePath("Planets/Sun")
+CurrentWeapon = ExtResource("2_7575j")
 
 [node name="Planets" type="Control" parent="." unique_id=1300087597 node_paths=PackedStringArray("sunNode", "earthMain")]
 layout_mode = 3
@@ -34,26 +42,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_svwbe")
 sunNode = NodePath("Sun")
-earthMain = NodePath("Earth")
+earthMain = NodePath("Earth/Background")
 orbitRadius = 400.0
 
-[node name="Earth" type="Panel" parent="Planets" unique_id=1719570525]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -865.0
-offset_top = -198.0
-offset_right = -765.0
-offset_bottom = -98.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yu52s")
-script = ExtResource("2_gopti")
-
-[node name="Sun" type="Panel" parent="Planets" unique_id=1143867445]
+[node name="Sun" type="Panel" parent="Planets" unique_id=1143867445 groups=["Sun"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -67,6 +59,23 @@ offset_bottom = 158.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_svwbe")
+
+[node name="Earth" type="Node2D" parent="Planets" unique_id=1923202048]
+
+[node name="Background" type="Panel" parent="Planets/Earth" unique_id=1719570525 groups=["Earth"]]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = 346.0
+offset_right = 200.0
+offset_bottom = 446.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yu52s")
+script = ExtResource("2_gopti")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=2010532087]
 layer = -1
@@ -85,3 +94,9 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+
+[node name="AstroidSpawner" type="Node2D" parent="." unique_id=1841860030 node_paths=PackedStringArray("Target", "Victims")]
+script = ExtResource("5_7bkxp")
+Astroids = [ExtResource("6_etcb2")]
+Target = NodePath("../Planets/Sun")
+Victims = [NodePath("../Planets/Earth/Background"), NodePath("../Planets/Sun")]

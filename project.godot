@@ -38,6 +38,10 @@ import/use_multiple_threads=false
 
 import/blender/enabled=false
 
+[global_group]
+
+Sun="Sun Dawg"
+
 [internationalization]
 
 locale/translations=PackedStringArray("res://Localisation/ui.en.translation")

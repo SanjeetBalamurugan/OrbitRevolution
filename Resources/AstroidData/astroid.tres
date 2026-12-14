@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AstroidData" format=3 uid="uid://5m5824aejwth"]
+
+[ext_resource type="PackedScene" uid="uid://onut4mxa7ixl" path="res://Assets/Props/astroid.tscn" id="1_as0xq"]
+[ext_resource type="Script" uid="uid://c0y3yhv117ai3" path="res://Source/Astroids/AstroidData.cs" id="1_sow0h"]
+
+[resource]
+script = ExtResource("1_sow0h")
+AstroidScene = ExtResource("1_as0xq")
+metadata/_custom_type_script = "uid://c0y3yhv117ai3"

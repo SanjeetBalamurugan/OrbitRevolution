@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://onut4mxa7ixl"]
+
+[ext_resource type="Script" uid="uid://c2uv86osupwi1" path="res://Source/Astroids/Astroid.cs" id="1_noplx"]
+
+[node name="Astroid" type="Node2D" unique_id=382301740]
+script = ExtResource("1_noplx")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=225665017]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=41717039]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0

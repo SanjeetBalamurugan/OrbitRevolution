@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://d3hgeoliy5862"]
+
+[ext_resource type="PackedScene" uid="uid://dt1taql2j4ymr" path="res://Assets/Props/bullet.tscn" id="1_7p8mg"]
+[ext_resource type="Script" uid="uid://dp5d0w212hrj1" path="res://Source/Weapons/WeaponData.cs" id="1_whiyq"]
+
+[resource]
+script = ExtResource("1_whiyq")
+WeaponName = "LaserBullet"
+ProjectileOrBeamScene = ExtResource("1_7p8mg")
+metadata/_custom_type_script = "uid://dp5d0w212hrj1"
