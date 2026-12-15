@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LevelRules" format=3]
+
+[ext_resource type="Script" path="res://Source/Core/LevelRules.cs" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+LevelDurationMinutes = 10.0
+MaxEnergy = 100.0
+StartEnergyPercent = 100.0
+KillRestorePercent = 4.0
+RestoreSunOnKill = true
+RestoreEarthOnKill = true
+SunFeedsEarth = true
+SunDrainPercentPerSecond = 0.5
+EarthGainPerSunPercent = 2.0
+SunReservePercent = 0.0
+StartCombo = 1.0
+MinCombo = 0.95
+ComboPenaltyOnHit = 0.05
+ScorePerKill = 100

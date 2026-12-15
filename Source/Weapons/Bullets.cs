@@ -3,11 +3,13 @@ using SanjeetBalamurugan.OrbitRevolution.Astroids;
 
 namespace SanjeetBalamurugan.OrbitRevolution.Weapons;
 
-public partial class Bullets : Node2D
+public partial class Bullets : Node2D, IWeaponProjectile
 {
 	[Export] public float Speed { get; set; } = 600.0f;
 	[Export] public float Lifetime { get; set; } = 3.0f;
 	[Export(PropertyHint.Layers2DPhysics)] public uint CollisionMask { get; set; } = 1;
+	public WeaponData Weapon { get; set; }
+
 	private Vector2 _facing = Vector2.Right;
 	private float _age;
 
@@ -37,7 +39,7 @@ public partial class Bullets : Node2D
 
 		foreach (Node node in GetTree().GetNodesInGroup("astroids"))
 		{
-			if (node is not Astroid astroid)
+			if (node is not Astroid astroid || astroid.IsResolved)
 			{
 				continue;
 			}
@@ -46,7 +48,7 @@ public partial class Bullets : Node2D
 
 			if (closest.DistanceTo(astroid.GlobalPosition) <= astroid.Radius)
 			{
-				astroid.QueueFree();
+				astroid.Destroy(Weapon);
 				QueueFree();
 				return;
 			}

@@ -43,6 +43,10 @@ import/blender/enabled=false
 
 Sun="Sun Dawg"
 
+[gui]
+
+theme/custom="uid://cxvho6rhlwead"
+
 [internationalization]
 
 locale/translations=PackedStringArray("res://Localisation/ui.en.translation")

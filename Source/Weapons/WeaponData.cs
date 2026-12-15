@@ -11,8 +11,11 @@ public partial class WeaponData : Resource
 
 	[ExportGroup("Combat Stats")]
 	[Export] public float DamagePerSecond { get; set; } = 25f;
-	[Export] public float Cooldown { get; set; } = 1.0f;
+	[Export] public float Cooldown { get; set; } = 0.25f;
 	[Export] public PackedScene ProjectileOrBeamScene { get; set; }
+
+	[ExportGroup("Energy")]
+	[Export(PropertyHint.Range, "0,100,0.1")] public float EnergyCostPercent { get; set; } = 1.0f;
 
 	[ExportGroup("Combo Stuff")]
 	// fuh this name

@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 namespace SanjeetBalamurugan.OrbitRevolution.Astroids;
@@ -10,6 +11,9 @@ public partial class AstroidSpawner : Node
 	[Export] public float SpawnInterval { get; set; } = 1.5f;
 	[Export] public float SpawnRadius { get; set; } = 900.0f;
 	[Export] public float AimJitterDegrees { get; set; } = 10.0f;
+
+	public event Action<Astroid, Control> AstroidImpacted;
+	public event Action<Astroid> AstroidDestroyed;
 
 	private float _timer;
 
@@ -55,20 +59,19 @@ public partial class AstroidSpawner : Node
 
 		Astroid astroid = data.AstroidScene.Instantiate<Astroid>();
 		astroid.Impacted += OnAstroidImpacted;
+		astroid.Destroyed += OnAstroidDestroyed;
 		AddChild(astroid);
-		astroid.Launch(spawnPosition, direction, speed, Victims);
+		astroid.Launch(spawnPosition, direction, speed, Victims, data.EnergyDamagePercent);
 	}
 
 	private void OnAstroidImpacted(Astroid astroid, Control victim)
 	{
-		if (victim.IsInGroup("sun"))
-		{
-			GD.Print("Sun hit");
-		}
-		else if (victim.IsInGroup("planet"))
-		{
-			GD.Print($"{victim.Name} hit");
-		}
+		AstroidImpacted?.Invoke(astroid, victim);
+	}
+
+	private void OnAstroidDestroyed(Astroid astroid)
+	{
+		AstroidDestroyed?.Invoke(astroid);
 	}
 
 	private AstroidData PickData()

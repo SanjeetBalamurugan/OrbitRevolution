@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://Source/Weapons/WeaponData.cs" id="1_wd"]
+[ext_resource type="PackedScene" path="res://Source/Weapons/Beam.tscn" id="2_beam"]
+
+[resource]
+script = ExtResource("1_wd")
+Type = 1
+WeaponName = "Planetary Beam"
+DamagePerSecond = 25.0
+Cooldown = 1.0
+ProjectileOrBeamScene = ExtResource("2_beam")
+EnergyCostPercent = 15.0
+ComboIncrementOnSuccessfulKill = 0.03

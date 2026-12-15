@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://dy1hgs5clktns" path="res://Source/Planets/Planet.cs" id="2_gopti"]
 [ext_resource type="Script" uid="uid://cw8eitujs0adu" path="res://Source/Astroids/AstroidSpawner.cs" id="5_7bkxp"]
 [ext_resource type="Resource" uid="uid://5m5824aejwth" path="res://Resources/AstroidData/astroid.tres" id="6_etcb2"]
+[ext_resource type="Script" path="res://Source/Levels/LevelManager.cs" id="7_lvlmgr"]
+[ext_resource type="Resource" path="res://Resources/Config/level1_rules.tres" id="8_rules"]
+[ext_resource type="Resource" path="res://Resources/WeaponData/BeamLaser.tres" id="9_beamwpn"]
+[ext_resource type="Script" path="res://Source/Levels/WeaponIndicator.cs" id="10_windic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svwbe"]
 bg_color = Color(0.84154785, 0.50792474, 0.10112951, 1)
@@ -23,11 +27,22 @@ corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
 corner_detail = 20
 
-[node name="Level1" type="Node2D" unique_id=470927250 node_paths=PackedStringArray("Planets", "Sun")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_etcb2"]
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 0.69411767)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55x4g"]
+bg_color = Color(0.8784314, 0.47843137, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dle2y"]
+bg_color = Color(0, 0.47843137, 0.23137255, 1)
+
+[node name="Level1" type="Node2D" unique_id=470927250 node_paths=PackedStringArray("Planets", "Sun", "Level")]
 script = ExtResource("1_7575j")
 Planets = [NodePath("Planets/Earth"), null]
 Sun = NodePath("Planets/Sun")
 CurrentWeapon = ExtResource("2_7575j")
+Loadout = [ExtResource("2_7575j"), ExtResource("9_beamwpn")]
+Level = NodePath("LevelManager")
 
 [node name="Planets" type="Control" parent="." unique_id=1300087597 node_paths=PackedStringArray("sunNode", "earthMain")]
 layout_mode = 3
@@ -100,3 +115,123 @@ script = ExtResource("5_7bkxp")
 Astroids = [ExtResource("6_etcb2")]
 Target = NodePath("../Planets/Sun")
 Victims = [NodePath("../Planets/Earth/Background"), NodePath("../Planets/Sun")]
+
+[node name="UI" type="Node2D" parent="." unique_id=594951814]
+
+[node name="EnergyBars" type="Node2D" parent="UI" unique_id=1092590758]
+editor_description = "Kinda like health bars"
+z_index = -1
+
+[node name="SunBar" type="ProgressBar" parent="UI/EnergyBars" unique_id=1209065101]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 576.0
+offset_top = 957.0
+offset_right = 1348.0
+offset_bottom = 1041.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 35
+theme_override_styles/background = SubResource("StyleBoxFlat_etcb2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_55x4g")
+value = 100.0
+
+[node name="EarthBar" type="ProgressBar" parent="UI/EnergyBars" unique_id=403597581]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 1755.0
+offset_top = 170.0
+offset_right = 1865.0
+offset_bottom = 778.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 35
+theme_override_styles/background = SubResource("StyleBoxFlat_etcb2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dle2y")
+value = 100.0
+fill_mode = 2
+
+[node name="Score" type="RichTextLabel" parent="UI" unique_id=1578672214]
+offset_left = 59.0
+offset_top = 30.0
+offset_right = 311.0
+offset_bottom = 90.0
+theme_override_font_sizes/normal_font_size = 43
+text = "SCORE: 0"
+
+[node name="Combo" type="Node2D" parent="UI" unique_id=1474653173]
+
+[node name="ComboText" type="RichTextLabel" parent="UI/Combo" unique_id=597590482]
+offset_left = 61.0
+offset_top = 88.0
+offset_right = 249.0
+offset_bottom = 148.0
+theme_override_font_sizes/normal_font_size = 43
+text = "x1.0"
+
+[node name="TimeLeft" type="RichTextLabel" parent="UI"]
+offset_left = 860.0
+offset_top = 30.0
+offset_right = 1070.0
+offset_bottom = 90.0
+theme_override_font_sizes/normal_font_size = 43
+text = "10:00"
+
+[node name="LevelManager" type="Node" parent="." node_paths=PackedStringArray("Spawner", "Sun", "Earth", "SunBar", "EarthBar", "ScoreLabel", "ComboLabel", "TimerLabel")]
+script = ExtResource("7_lvlmgr")
+Rules = ExtResource("8_rules")
+Spawner = NodePath("../AstroidSpawner")
+Sun = NodePath("../Planets/Sun")
+Earth = NodePath("../Planets/Earth/Background")
+SunBar = NodePath("../UI/EnergyBars/SunBar")
+EarthBar = NodePath("../UI/EnergyBars/EarthBar")
+ScoreLabel = NodePath("../UI/Score")
+ComboLabel = NodePath("../UI/Combo/ComboText")
+TimerLabel = NodePath("../UI/TimeLeft")
+
+[node name="WeaponSlots" type="Node2D" parent="UI" node_paths=PackedStringArray("Weapons", "Slots")]
+script = ExtResource("10_windic")
+Weapons = NodePath("../..")
+Slots = [NodePath("Slot1"), NodePath("Slot2")]
+
+[node name="Slot1" type="ColorRect" parent="UI/WeaponSlots"]
+offset_left = 65.0
+offset_top = 158.0
+offset_right = 115.0
+offset_bottom = 208.0
+color = Color(0.84154785, 0.50792474, 0.10112951, 1)
+
+[node name="Label" type="Label" parent="UI/WeaponSlots/Slot1"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot2" type="ColorRect" parent="UI/WeaponSlots"]
+offset_left = 127.0
+offset_top = 158.0
+offset_right = 177.0
+offset_bottom = 208.0
+color = Color(0.3, 0.8, 1, 1)
+
+[node name="Label" type="Label" parent="UI/WeaponSlots/Slot2"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1

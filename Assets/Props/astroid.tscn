@@ -8,7 +8,7 @@ script = ExtResource("1_noplx")
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=225665017]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=41717039]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0

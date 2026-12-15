@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cmdwb24sf84jr"]
 
 [ext_resource type="Script" uid="uid://chp4cu8833dqi" path="res://Source/Boot/Boot.cs" id="1"]
-[ext_resource type="Resource" path="res://Resources/Config/game_config.tres" id="2"]
+[ext_resource type="Resource" uid="uid://bci1jdh4de0tg" path="res://Resources/Config/game_config.tres" id="2"]
 
 [node name="Boot" type="Node" unique_id=1977465160]
 script = ExtResource("1")
-MainMenuScene = "uid://2lbnd7vuhrjq"
+MainMenuScene = "uid://f0v5n3625ms0"
 Config = ExtResource("2")

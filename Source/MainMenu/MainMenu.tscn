@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://f0v5n3625ms0"]
+
+[ext_resource type="Script" uid="uid://6e878405c56y" path="res://Source/MainMenu/MainMenu.gd" id="1_1iahi"]
+[ext_resource type="FontFile" uid="uid://d17ghjjv7d65g" path="res://Assets/Fonts/Anton/Anton-Regular.ttf" id="1_w2op3"]
+[ext_resource type="AudioStream" uid="uid://cohp81gvqyhmy" path="res://Assets/Audio/OrbitRevolution.ogg" id="3_2xtmv"]
+[ext_resource type="AudioStream" uid="uid://7c2t8lm8dk4l" path="res://Assets/Audio/sfx/click.wav" id="4_74exc"]
+[ext_resource type="AudioStream" uid="uid://bxpk61nbpc4pr" path="res://Assets/Audio/sfx/btn_click.wav" id="5_sch2b"]
+
+[node name="MainMenu" type="Node2D" unique_id=1072533921]
+script = ExtResource("1_1iahi")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1058805126]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="BackgroundLayer" unique_id=912911832]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1972.0
+offset_top = -1142.0
+offset_right = 55.0
+offset_bottom = 49.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+
+[node name="Title" type="Label" parent="." unique_id=9334913]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 443.0
+offset_top = 205.0
+offset_right = 1469.0
+offset_bottom = 440.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_w2op3")
+theme_override_font_sizes/font_size = 155
+text = "ORBIT REVOLUTION"
+
+[node name="PlayButton" type="Button" parent="." unique_id=627946165]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 452.0
+offset_top = 490.0
+offset_right = 1456.0
+offset_bottom = 642.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 37
+text = "PLAY"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1321081342]
+stream = ExtResource("3_2xtmv")
+volume_db = -6.0
+autoplay = true
+bus = &"Music"
+
+[node name="SFX" type="Node2D" parent="." unique_id=1176365693]
+
+[node name="sfx_click" type="AudioStreamPlayer2D" parent="SFX" unique_id=1462698697]
+stream = ExtResource("4_74exc")
+bus = &"SFX"
+
+[node name="sfx_btn_click" type="AudioStreamPlayer2D" parent="SFX" unique_id=82886134]
+stream = ExtResource("5_sch2b")
+bus = &"SFX"
+
+[connection signal="mouse_entered" from="PlayButton" to="." method="_on_play_button_mouse_entered"]
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

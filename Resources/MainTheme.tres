@@ -1,0 +1,37 @@
+[gd_resource type="Theme" format=3 uid="uid://cxvho6rhlwead"]
+
+[ext_resource type="FontFile" uid="uid://xcuwg2njme2m" path="res://Assets/Fonts/JetBrains_Mono/static/JetBrainsMono-Regular.ttf" id="1_f5rfs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bs5wg"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4swcv"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[resource]
+default_font = ExtResource("1_f5rfs")
+ProgressBar/colors/font_color = Color(0.9088109, 0.9088109, 0.90881115, 1)
+ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
+ProgressBar/constants/outline_size = 0
+ProgressBar/font_sizes/font_size = 16
+ProgressBar/fonts/font = ExtResource("1_f5rfs")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_bs5wg")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_4swcv")

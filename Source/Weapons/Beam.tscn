@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Source/Weapons/Beam.cs" id="1_beam"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_beam"]
+blend_mode = 1
+
+[node name="Beam" type="Node2D"]
+material = SubResource("CanvasItemMaterial_beam")
+script = ExtResource("1_beam")
