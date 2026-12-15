@@ -16,3 +16,5 @@ builds/
 # FLStudio
 Backup/
 FLExports/
+FinalPlaylist/
+*.log
