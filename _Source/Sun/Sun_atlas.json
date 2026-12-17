@@ -1,0 +1,29 @@
+{
+  "name": "Sun",
+  "atlas": "Sun_atlas.png",
+  "cell": [
+    64,
+    64
+  ],
+  "spacing": 0,
+  "directions": 1,
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "mode": "turntable",
+  "direction_names": [
+    "default"
+  ],
+  "pixels_per_unit": 9.9686,
+  "maps": {},
+  "normal_flip_y": false,
+  "palette": [
+    "#12111a",
+    "#7a1405",
+    "#b82a06",
+    "#e8520a",
+    "#ff8a12",
+    "#ffc22e",
+    "#fff3a8"
+  ]
+}

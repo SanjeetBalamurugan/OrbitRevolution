@@ -1,0 +1,39 @@
+{
+  "name": "Earth",
+  "atlas": "Earth_atlas.png",
+  "cell": [
+    64,
+    64
+  ],
+  "spacing": 0,
+  "directions": 1,
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "mode": "turntable",
+  "direction_names": [
+    "default"
+  ],
+  "pixels_per_unit": 28.0354,
+  "maps": {},
+  "normal_flip_y": false,
+  "palette": [
+    "#12111a",
+    "#255887",
+    "#3475a3",
+    "#356b8b",
+    "#3e829f",
+    "#428cb2",
+    "#467973",
+    "#4d9dbe",
+    "#509397",
+    "#51a5c7",
+    "#57acc5",
+    "#65b2c3",
+    "#7ba369",
+    "#84936c",
+    "#c0c3a0",
+    "#d8cea6",
+    "#f9fbff"
+  ]
+}

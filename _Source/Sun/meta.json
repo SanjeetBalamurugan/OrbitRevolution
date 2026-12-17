@@ -1,0 +1,43 @@
+{
+  "name": "Sun",
+  "size": [
+    64,
+    64
+  ],
+  "directions": 1,
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "mode": "turntable",
+  "elevation": 30.0,
+  "pixels_per_unit": 9.9686,
+  "direction_names": [
+    "default"
+  ],
+  "frames_dir": "frames",
+  "files": [
+    [
+      "Sun_d00_f000.png",
+      "Sun_d00_f001.png",
+      "Sun_d00_f002.png",
+      "Sun_d00_f003.png",
+      "Sun_d00_f004.png",
+      "Sun_d00_f005.png",
+      "Sun_d00_f006.png",
+      "Sun_d00_f007.png",
+      "Sun_d00_f008.png",
+      "Sun_d00_f009.png",
+      "Sun_d00_f010.png",
+      "Sun_d00_f011.png",
+      "Sun_d00_f012.png",
+      "Sun_d00_f013.png",
+      "Sun_d00_f014.png",
+      "Sun_d00_f015.png"
+    ]
+  ],
+  "passes": [
+    "color"
+  ],
+  "pass_files": {},
+  "gn_overrides": []
+}

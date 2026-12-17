@@ -1,0 +1,39 @@
+{
+  "name": "Mars",
+  "atlas": "Mars_atlas.png",
+  "cell": [
+    64,
+    64
+  ],
+  "spacing": 0,
+  "directions": 1,
+  "frames": 16,
+  "fps": 12,
+  "loop": true,
+  "mode": "turntable",
+  "direction_names": [
+    "default"
+  ],
+  "pixels_per_unit": 53.9601,
+  "maps": {},
+  "normal_flip_y": false,
+  "palette": [
+    "#12111a",
+    "#835b41",
+    "#8a6246",
+    "#8d6649",
+    "#946a4c",
+    "#a07252",
+    "#ab7756",
+    "#ac7b59",
+    "#b27d5a",
+    "#b4805c",
+    "#b6825e",
+    "#b98460",
+    "#bb8762",
+    "#be8a64",
+    "#c28d66",
+    "#c8936b",
+    "#f7f8fa"
+  ]
+}
